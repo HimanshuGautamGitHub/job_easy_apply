@@ -3,6 +3,10 @@
 > eslint
 
 
+/Users/himanshugautam/Documents/Projects/job-easy-apply/apps/web/app/applications/page.tsx
+  302:6  warning  React Hook useMemo has a missing dependency: 'allApplications'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  343:6  warning  React Hook useMemo has a missing dependency: 'allApplications'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
 /Users/himanshugautam/Documents/Projects/job-easy-apply/apps/web/app/onboarding/page.tsx
   171:14  warning  'err' is defined but never used  @typescript-eslint/no-unused-vars
 
@@ -16,5 +20,23 @@
 /Users/himanshugautam/Documents/Projects/job-easy-apply/apps/web/app/profile/page.tsx
   5:20  warning  'useMutation' is defined but never used  @typescript-eslint/no-unused-vars
 
-✖ 5 problems (0 errors, 5 warnings)
+/Users/himanshugautam/Documents/Projects/job-easy-apply/apps/web/app/qa-inbox/page.tsx
+  283:18  error  Error: Cannot call impure function during render
+
+`Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+/Users/himanshugautam/Documents/Projects/job-easy-apply/apps/web/app/qa-inbox/page.tsx:283:18
+  281 |             {questions.map((q) => {
+  282 |               const pausedMins = Math.floor(
+> 283 |                 (Date.now() - new Date(q.pausedAt).getTime()) / 60000,
+      |                  ^^^^^^^^^^ Cannot call impure function
+  284 |               );
+  285 |               const color = slaColor(pausedMins);
+  286 |               const effectiveSuggested =  react-hooks/purity
+
+/Users/himanshugautam/Documents/Projects/job-easy-apply/apps/web/components/dashboard/AgentDetailDrawer.tsx
+  389:3  warning  'config' is defined but never used    @typescript-eslint/no-unused-vars
+  390:3  warning  'onChange' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 10 problems (1 error, 9 warnings)
 
