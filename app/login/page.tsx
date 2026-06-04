@@ -6,9 +6,14 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@apollo/client/react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import toast from "react-hot-toast";
 import { loginSchema, type LoginInput } from "@/lib/validations/auth";
 import { LOGIN_MUTATION } from "@/lib/graphql/mutations/auth";
 import { useAuthStore } from "@/lib/stores/auth.store";
+import { AuthLayout } from "@/components/auth/AuthLayout";
+import { AuthCard } from "@/components/auth/AuthCard";
+import { AuthInput } from "@/components/auth/AuthInput";
+import { AuthButton } from "@/components/auth/AuthButton";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -54,98 +59,135 @@ export default function LoginPage() {
         accessToken,
       );
 
-      router.push("/dashboard");
+      toast.success(`Welcome back, ${name}! Redirecting...`);
+
+      // Wait for zustand persist to save to localStorage/cookies
+      setTimeout(() => {
+        window.location.href = "/dashboard";
+      }, 1500);
     } catch (error: unknown) {
-      setErrorMessage(
-        error instanceof Error
-          ? error.message
-          : "Login failed. Please check your credentials.",
-      );
+      const errorMsg = error instanceof Error
+        ? error.message
+        : "Login failed. Please check your credentials.";
+      setErrorMessage(errorMsg);
+      toast.error(errorMsg);
     }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 px-4">
-      <div className="w-full max-w-md">
-        <div className="bg-white rounded-2xl shadow-xl p-8">
-          <div className="text-center mb-8">
-            <h1 className="text-3xl font-bold text-gray-900 mb-2">
-              Welcome Back
-            </h1>
-            <p className="text-gray-600">Sign in to AutoApply AI</p>
-          </div>
+    <AuthLayout>
+      <AuthCard>
+        <div style={{ textAlign: 'center', marginBottom: '32px' }}>
+          <h1
+            style={{
+              fontFamily: "'Söhne', 'Avenir Next', -apple-system, BlinkMacSystemFont, system-ui, sans-serif",
+              fontWeight: 600,
+              lineHeight: 1.2,
+              letterSpacing: '-0.01em',
+              fontSize: 'clamp(32px, 5vw, 40px)',
+              color: 'oklch(20% 0.02 240)',
+              marginBottom: '12px',
+            }}
+          >
+            Welcome back
+          </h1>
+          <p
+            style={{
+              color: 'oklch(50% 0.018 240)',
+              fontSize: '16px',
+              lineHeight: 1.5,
+            }}
+          >
+            Log in to AutoApply AI to find your next opportunity.
+          </p>
+        </div>
 
-          {errorMessage && (
-            <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
-              <p className="text-sm text-red-600">{errorMessage}</p>
-            </div>
-          )}
-
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-            <div>
-              <label
-                htmlFor="email"
-                className="block text-sm font-medium text-gray-700 mb-2"
-              >
-                Email Address
-              </label>
-              <input
-                id="email"
-                type="email"
-                {...register("email")}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-colors"
-                placeholder="you@example.com"
-              />
-              {errors.email && (
-                <p className="mt-1 text-sm text-red-600">
-                  {errors.email.message}
-                </p>
-              )}
-            </div>
-
-            <div>
-              <label
-                htmlFor="password"
-                className="block text-sm font-medium text-gray-700 mb-2"
-              >
-                Password
-              </label>
-              <input
-                id="password"
-                type="password"
-                {...register("password")}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-colors"
-                placeholder="••••••••"
-              />
-              {errors.password && (
-                <p className="mt-1 text-sm text-red-600">
-                  {errors.password.message}
-                </p>
-              )}
-            </div>
-
-            <button
-              type="submit"
-              disabled={isSubmitting || loading}
-              className="w-full bg-indigo-600 text-white py-3 rounded-lg font-medium hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-            >
-              {isSubmitting || loading ? "Signing in..." : "Sign In"}
-            </button>
-          </form>
-
-          <div className="mt-6 text-center">
-            <p className="text-sm text-gray-600">
-              Don't have an account?{" "}
-              <Link
-                href="/signup"
-                className="font-medium text-indigo-600 hover:text-indigo-500"
-              >
-                Sign up
-              </Link>
+        {errorMessage && (
+          <div
+            style={{
+              marginBottom: '24px',
+              padding: '12px',
+              background: 'oklch(95% 0.05 10 / 0.2)',
+              border: '1px solid oklch(80% 0.1 10 / 0.3)',
+              borderRadius: '8px',
+            }}
+          >
+            <p style={{ fontSize: '14px', color: 'oklch(50% 0.15 10)' }}>
+              {errorMessage}
             </p>
           </div>
+        )}
+
+        <form onSubmit={handleSubmit(onSubmit)}>
+          <AuthInput
+            id="email"
+            label="Email Address"
+            type="email"
+            placeholder="you@example.com"
+            error={errors.email?.message}
+            {...register("email")}
+          />
+
+          <AuthInput
+            id="password"
+            label="Password"
+            type="password"
+            placeholder="Enter your password"
+            error={errors.password?.message}
+            showPasswordToggle
+            {...register("password")}
+          />
+
+          <div style={{ textAlign: 'right', marginTop: '8px' }}>
+            <Link
+              href="/forgot-password"
+              style={{
+                fontSize: '14px',
+                color: 'oklch(68% 0.21 250)',
+                textDecoration: 'none',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.textDecoration = 'underline';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.textDecoration = 'none';
+              }}
+            >
+              Forgot password?
+            </Link>
+          </div>
+
+          <AuthButton
+            type="submit"
+            loading={isSubmitting || loading}
+            loadingText="Logging in..."
+          >
+            Log In
+          </AuthButton>
+        </form>
+
+        <div style={{ textAlign: 'center', marginTop: '32px' }}>
+          <p style={{ fontSize: '14px', color: 'oklch(50% 0.018 240)' }}>
+            Don't have an account?{" "}
+            <Link
+              href="/signup"
+              style={{
+                color: 'oklch(68% 0.21 250)',
+                fontWeight: 500,
+                textDecoration: 'none',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.textDecoration = 'underline';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.textDecoration = 'none';
+              }}
+            >
+              Sign Up
+            </Link>
+          </p>
         </div>
-      </div>
-    </div>
+      </AuthCard>
+    </AuthLayout>
   );
 }

@@ -9,21 +9,24 @@ export const loginSchema = z.object({
 
 export const registerSchema = z
   .object({
+    name: z
+      .string()
+      .min(2, 'Name must be at least 2 characters long')
+      .regex(/^[a-zA-Z\s]+$/, 'Name cannot contain numbers or special characters'),
     email: z.string().email('Please enter a valid email address'),
     password: z
       .string()
       .min(8, 'Password must be at least 8 characters long')
       .regex(
-        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/,
-        'Password must contain at least one uppercase letter, one lowercase letter, and one number',
+        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])/,
+        'Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character',
       ),
     confirmPassword: z.string(),
-    name: z.string().min(2, 'Name must be at least 2 characters long'),
     phone: z.string().optional(),
     whatsappNumber: z.string().optional(),
   })
   .refine((data) => data.password === data.confirmPassword, {
-    message: "Passwords don't match",
+    message: 'Passwords do not match',
     path: ['confirmPassword'],
   });
 

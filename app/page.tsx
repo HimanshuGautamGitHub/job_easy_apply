@@ -76,7 +76,7 @@ export default function Home() {
             <div className="dot" style={{ width: '12px', height: '12px', borderRadius: '50%', background: 'var(--border)' }}></div>
             <div className="dot" style={{ width: '12px', height: '12px', borderRadius: '50%', background: 'var(--border)' }}></div>
           </div>
-          <iframe src="/dashboard" width="100%" height="600" style={{ border: 'none', display: 'block' }}></iframe>
+          <iframe src="/dashboard-preview" width="100%" height="600" style={{ border: 'none', display: 'block' }}></iframe>
         </div>
       </div>
 

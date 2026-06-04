@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { ApolloProvider } from "@/components/providers/apollo-provider";
 import { QueryProvider } from "@/components/providers/query-provider";
+import { ToastProvider } from "@/components/providers/toast-provider";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -23,7 +24,10 @@ export default function RootLayout({
     <html lang="en" className={inter.variable}>
       <body>
         <QueryProvider>
-          <ApolloProvider>{children}</ApolloProvider>
+          <ApolloProvider>
+            {children}
+            <ToastProvider />
+          </ApolloProvider>
         </QueryProvider>
       </body>
     </html>
