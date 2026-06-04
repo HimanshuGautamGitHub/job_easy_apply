@@ -50,3 +50,72 @@ export interface ParsedResume {
   summary: string;
   resumeText: string;
 }
+
+export interface JobDetails {
+  id: string;
+  title: string;
+  company: string;
+  location: string;
+  portal: string;
+  url: string;
+  salary?: string;
+  matchScore: number;
+}
+
+export interface Application {
+  id: string;
+  status: string;
+  matchScore: number;
+  createdAt: string;
+  submittedAt?: string;
+  summary?: string;
+  interruptCount: number;
+  resumeUrl?: string;
+  coverLetterUrl?: string;
+  job: JobDetails;
+}
+
+export interface AgentInterrupt {
+  id: string;
+  applicationId: string;
+  question: string;
+  answer?: string;
+  status: string;
+  createdAt: string;
+  application: unknown;
+}
+
+export interface GetApplicationsResponse {
+  getApplications: {
+    applications: Application[];
+    total: number;
+    offset: number;
+    limit: number;
+  };
+}
+
+export interface GetAgentInterruptsResponse {
+  getAgentInterrupts: AgentInterrupt[];
+}
+
+export interface AnswerInterruptResponse {
+  answerInterrupt: {
+    success: boolean;
+    message: string;
+    interrupt: AgentInterrupt;
+  };
+}
+
+export interface SkipApplicationResponse {
+  skipApplication: {
+    success: boolean;
+    message: string;
+    status: string;
+    applicationId: string;
+    application: unknown;
+  };
+}
+
+export interface ExportApplicationsCSVResponse {
+  exportApplicationsCSV: string;
+}

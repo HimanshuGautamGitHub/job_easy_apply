@@ -11,33 +11,21 @@
    * /Users/himanshugautam/Documents/Projects/package-lock.json
 
 ▲ Next.js 16.2.7 (Turbopack)
+- Environments: .env.local
 
 ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
   Creating an optimized production build ...
-✓ Compiled successfully in 1955ms
+✓ Compiled successfully in 1945ms
   Running TypeScript ...
-  Finished TypeScript in 1851ms ...
-  Collecting page data using 11 workers ...
-  Generating static pages using 11 workers (0/11) ...
-  Generating static pages using 11 workers (2/11) 
-  Generating static pages using 11 workers (5/11) 
-  Generating static pages using 11 workers (8/11) 
-✓ Generating static pages using 11 workers (11/11) in 190ms
-  Finalizing page optimization ...
+Failed to type check.
 
-Route (app)
-┌ ○ /
-├ ○ /_not-found
-├ ○ /applications
-├ ○ /dashboard
-├ ○ /login
-├ ○ /onboarding
-├ ○ /profile
-├ ○ /qa-inbox
-└ ○ /signup
+./components/applications/ApplicationDetailPanel.tsx:1:15
+Type error: Module '"@/app/applications/page"' has no exported member 'Application'. Did you mean to use 'import Application from "@/app/applications/page"' instead?
 
-
-ƒ Proxy (Middleware)
-
-○  (Static)  prerendered as static content
-
+[31m[1m>[0m [90m1 |[0m [36mimport[0m [36mtype[0m { [33mApplication[0m } [36mfrom[0m [32m"@/app/applications/page"[0m;
+  [90m  |[0m               [31m[1m^[0m
+  [90m2 |[0m
+  [90m3 |[0m [36mconst[0m [33mSTATUS_LABELS[0m: [33mRecord[0m<string, string> = {
+  [90m4 |[0m   applied: [32m"Applied"[0m,
+Next.js build worker exited with code: 1 and signal: null
+ ELIFECYCLE  Command failed with exit code 1.

@@ -2,28 +2,12 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
 export function middleware(request: NextRequest) {
-  const authStorage = request.cookies.get('auth-storage');
-  const isAuthenticated = authStorage?.value
-    ? JSON.parse(authStorage.value).state?.isAuthenticated
-    : false;
+  // Since Zustand stores to localStorage (client-side only), we can't check auth in middleware
+  // Middleware runs on the server where localStorage is not available
+  // Instead, we'll let the pages handle auth checks on the client side
 
-  const isAuthPage =
-    request.nextUrl.pathname === '/login' ||
-    request.nextUrl.pathname === '/signup';
-  const isProtectedPage =
-    request.nextUrl.pathname.startsWith('/dashboard') ||
-    request.nextUrl.pathname.startsWith('/profile') ||
-    request.nextUrl.pathname.startsWith('/applications') ||
-    request.nextUrl.pathname.startsWith('/qa-inbox');
-
-  if (isProtectedPage && !isAuthenticated) {
-    return NextResponse.redirect(new URL('/login', request.url));
-  }
-
-  if (isAuthPage && isAuthenticated) {
-    return NextResponse.redirect(new URL('/dashboard', request.url));
-  }
-
+  // For now, just allow all requests through
+  // Each protected page will check auth on mount and redirect if needed
   return NextResponse.next();
 }
 
