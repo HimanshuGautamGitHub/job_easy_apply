@@ -1,0 +1,20 @@
+
+> web@0.1.0 lint /Users/himanshugautam/Documents/Projects/job-easy-apply/apps/web
+> eslint
+
+
+/Users/himanshugautam/Documents/Projects/job-easy-apply/apps/web/app/onboarding/page.tsx
+  171:14  warning  'err' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/himanshugautam/Documents/Projects/job-easy-apply/apps/web/app/profile/components/ProfileForm.tsx
+  15:10  warning  'newSkill' is assigned a value but never used      @typescript-eslint/no-unused-vars
+  15:20  warning  '_setNewSkill' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/Users/himanshugautam/Documents/Projects/job-easy-apply/apps/web/app/profile/components/SkipListForm.tsx
+  14:21  warning  'setCompanies' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/Users/himanshugautam/Documents/Projects/job-easy-apply/apps/web/app/profile/page.tsx
+  5:20  warning  'useMutation' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 5 problems (0 errors, 5 warnings)
+
